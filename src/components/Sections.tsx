@@ -15,6 +15,7 @@ import {
   CreditCard,
   Truck,
 } from "lucide-react";
+import { ContactForm } from "@/components/ContactForm";
 import { productPerks, products, site, stats, steps } from "@/lib/site";
 
 const icons = {
@@ -315,76 +316,8 @@ export function Contact() {
           </ul>
         </div>
 
-        <form
-          action={`mailto:${site.email}`}
-          method="post"
-          encType="text/plain"
-          className="rounded-2xl bg-white p-8 sm:p-10"
-        >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Full name" name="name" required />
-            <Field label="Email" name="email" type="email" required />
-            <Field label="Phone" name="phone" type="tel" />
-            <label className="block">
-              <span className="text-sm font-medium text-ink">Product</span>
-              <select
-                name="product"
-                className="mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                defaultValue=""
-              >
-                <option value="" disabled>
-                  Select a product
-                </option>
-                {products.map((s) => (
-                  <option key={s.title}>{s.title}</option>
-                ))}
-                <option>Other</option>
-              </select>
-            </label>
-          </div>
-          <label className="mt-5 block">
-            <span className="text-sm font-medium text-ink">Message</span>
-            <textarea
-              name="message"
-              rows={5}
-              required
-              className="mt-2 w-full resize-none rounded-lg border border-black/15 px-4 py-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-              placeholder="Tell us the products, models and quantities you need…"
-            />
-          </label>
-          <button
-            type="submit"
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-brand-dark"
-          >
-            Send Message
-            <ArrowRight className="size-4" />
-          </button>
-        </form>
+        <ContactForm />
       </div>
     </section>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type = "text",
-  required,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
-}) {
-  return (
-    <label className="block">
-      <span className="text-sm font-medium text-ink">{label}</span>
-      <input
-        name={name}
-        type={type}
-        required={required}
-        className="mt-2 w-full rounded-lg border border-black/15 px-4 py-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-      />
-    </label>
   );
 }
