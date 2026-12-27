@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { sendContactMessage, type ContactState } from "@/app/actions/contact";
-import { products } from "@/lib/site";
+import { productLinks } from "@/lib/site";
 
 const initialState: ContactState = { status: "idle", message: "" };
 
@@ -47,8 +47,8 @@ export function ContactForm() {
             <option value="" disabled>
               Select a product
             </option>
-            {products.map((s) => (
-              <option key={s.title}>{s.title}</option>
+            {productLinks.map((p) => (
+              <option key={p.label}>{p.label}</option>
             ))}
             <option>Other</option>
           </select>
@@ -61,7 +61,7 @@ export function ContactForm() {
           rows={5}
           required
           className="mt-2 w-full resize-none rounded-lg border border-black/15 px-4 py-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-          placeholder="Tell us the products, models and quantities you need…"
+          placeholder="For equipment, the models and quantities. For software, your number of employees or sites…"
         />
       </label>
       {state.status === "error" && (

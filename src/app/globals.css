@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #101a3d;
 }
 
 @theme inline {
@@ -10,7 +10,11 @@
   --color-foreground: var(--foreground);
   --color-brand: #d7141f;
   --color-brand-dark: #a80f18;
-  --color-ink: #0a0a0a;
+  --color-ink: #101a3d;
+  --color-surface: #f2f5fb;
+  /* App icon colours of our own products */
+  --color-punch: #4f46e5;
+  --color-patrol: #2563eb;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -32,15 +36,6 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 

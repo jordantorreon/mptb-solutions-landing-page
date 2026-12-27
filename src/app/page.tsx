@@ -1,15 +1,17 @@
 import { Footer } from "@/components/Footer";
-import { HeroCarousel } from "@/components/HeroCarousel";
+import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
-import { About, Contact, Process, Products, Stats } from "@/components/Sections";
+import { About, Contact, Equipment, Process, Stats } from "@/components/Sections";
+import { Software } from "@/components/Software";
 
 export default function Home() {
   return (
     <>
       <Navbar />
       <main>
-        <HeroCarousel />
-        <Products />
+        <Hero />
+        <Software />
+        <Equipment />
         <About />
         <Stats />
         <Process />

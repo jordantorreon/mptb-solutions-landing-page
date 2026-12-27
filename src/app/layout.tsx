@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MPTB Solutions — Tech Hardware & Software Products",
+  title: "MPTB Solutions | One Punch, One Patrol and Business Equipment",
   description:
-    "MPTB Solutions sells biometric devices, CCTV cameras, networking equipment and proprietary SaaS software online.",
+    "Makers of One Punch (HR, timekeeping and payroll) and One Patrol (guard tours and incident reporting). We also sell biometric devices, CCTV cameras and networking equipment.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

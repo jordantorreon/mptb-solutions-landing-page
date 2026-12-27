@@ -9,7 +9,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       <span
         className={`text-lg font-semibold tracking-tight ${light ? "text-white" : "text-ink"}`}
       >
-        MPTB<span className="font-light text-brand"> Solutions</span>
+        MPTB<span className={`font-light ${light ? "text-white/85" : "text-brand"}`}> Solutions</span>
       </span>
     </Link>
   );

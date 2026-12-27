@@ -9,11 +9,11 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "/#home" },
-  { label: "Products", href: "/#products" },
+  { label: "One Punch", href: "/#one-punch" },
+  { label: "One Patrol", href: "/#one-patrol" },
+  { label: "Equipment", href: "/#equipment" },
   { label: "About", href: "/#about" },
   { label: "How to Order", href: "/#process" },
-  { label: "Contact", href: "/#contact" },
 ];
 
 export const legalLinks = [
@@ -22,44 +22,79 @@ export const legalLinks = [
   { label: "Privacy Policy", href: "/privacy" },
 ];
 
-export const heroSlides = [
-  {
-    eyebrow: "Tech Hardware & Software",
-    title: "Technology products for modern businesses.",
+// Our own software. Feature copy should stay in line with /terms and /privacy.
+export const software = {
+  onePunch: {
+    name: "One Punch",
+    kind: "HR, timekeeping and payroll",
+    icon: "/products/one-punch-icon.png",
+    title: "From first punch to final payslip.",
     description:
-      "Shop biometric devices, CCTV cameras, networking equipment and ready-to-use software from MPTB Solutions.",
-    image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=2000&q=80",
+      "One Punch keeps employee records, attendance, requests and payroll in one system, so HR isn't retyping time records every cutoff.",
+    features: [
+      {
+        icon: "clock",
+        title: "Clock in by phone or biometric device",
+        description:
+          "Set the rules for each work site: location, QR code, NFC tag or selfie.",
+      },
+      {
+        icon: "calendar",
+        title: "Schedules, leave and overtime",
+        description:
+          "Employees file requests in the app and your approvers decide on them.",
+      },
+      {
+        icon: "wallet",
+        title: "Payroll and payslips",
+        description:
+          "Compute pay, deductions and loans from the time records you already have.",
+      },
+      {
+        icon: "file",
+        title: "Government contributions and reports",
+        description: "SSS, PhilHealth, Pag-IBIG and BIR, ready for your review.",
+      },
+    ],
   },
-  {
-    eyebrow: "Biometric Devices",
-    title: "Secure access. Accurate attendance.",
+  onePatrol: {
+    name: "One Patrol",
+    kind: "Guard tours and incident reporting",
+    icon: "/products/one-patrol-icon.png",
+    title: "Know every checkpoint was actually visited.",
     description:
-      "Fingerprint and face-recognition terminals for time attendance and access control, from trusted brands.",
-    image:
-      "/products/zkteco-bio-1.jpeg",
+      "Guards check in at each checkpoint from their phone. Supervisors see completed rounds, missed checkpoints and incidents, with photos.",
+    features: [
+      {
+        icon: "nfc",
+        title: "Proof of presence",
+        description:
+          "Check-ins by NFC tag, QR code or location, with a photo taken on the spot.",
+      },
+      {
+        icon: "alert",
+        title: "Incident reports",
+        description:
+          "Guards send the type, place, description and photos while still at the scene.",
+      },
+      {
+        icon: "offline",
+        title: "Works without signal",
+        description:
+          "Check-ins and reports stay on the phone and upload once it reconnects.",
+      },
+      {
+        icon: "review",
+        title: "Supervisor review",
+        description:
+          "Mock locations, unlikely jumps and reused photos are flagged for a closer look.",
+      },
+    ],
   },
-  {
-    eyebrow: "CCTV & Security",
-    title: "Clear coverage, day and night.",
-    description:
-      "IP cameras, DVR/NVR recorders and complete security camera kits for homes, offices and stores.",
-    image:
-      "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=2000&q=80",
-  },
-  {
-    eyebrow: "Software & SaaS",
-    title: "Software ready to use from day one.",
-    description:
-      "Subscribe to our proprietary SaaS platforms and software licenses built for growing businesses.",
-    image:
-      "/products/saas-workforce-analytics.png",
-  },
-];
+} as const;
 
-export const products = [
+export const equipment = [
   {
-    icon: "fingerprint",
     title: "Biometric Devices",
     description:
       "Fingerprint and face-recognition terminals for time attendance and access control, with optional setup included with your purchase.",
@@ -72,33 +107,29 @@ export const products = [
     image: "/products/zkteco-bio-1.jpeg",
   },
   {
-    icon: "camera",
     title: "CCTV Cameras & Security Systems",
     description:
-      "IP and analog cameras, DVR/NVR recorders, storage drives and complete surveillance kits.",
+      "IP and analog cameras, recorders and complete surveillance kits for homes, offices and stores.",
     items: ["IP cameras", "DVR / NVR", "Camera kits", "Storage drives"],
     image:
       "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=1200&q=80",
   },
   {
-    icon: "server",
     title: "Networking Devices & Equipment",
     description:
-      "Routers, switches, wireless access points, cables and accessories for homes and offices.",
+      "Everything needed to connect a home or office, from the router to the last cable.",
     items: ["Routers", "Switches", "Access points", "Cables & accessories"],
     image:
       "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&q=80",
   },
-  {
-    icon: "code",
-    title: "Software & SaaS Products",
-    description:
-      "Ready-to-use software licenses and subscription-based SaaS platforms developed by MPTB Solutions.",
-    items: ["SaaS subscriptions", "Software licenses", "Cloud dashboards"],
-    image: "/products/saas-workforce-analytics.png",
-    contain: true,
-  },
-] as const;
+];
+
+// Everything a visitor can ask about: used by the contact form and the footer.
+export const productLinks = [
+  { label: software.onePunch.name, href: "/#one-punch" },
+  { label: software.onePatrol.name, href: "/#one-patrol" },
+  ...equipment.map((e) => ({ label: e.title, href: "/#equipment" })),
+];
 
 export const productPerks = [
   {
@@ -134,12 +165,12 @@ export const steps = [
   {
     title: "Browse",
     description:
-      "Explore our biometric, CCTV, networking and software product lines.",
+      "Look through One Punch, One Patrol and our biometric, CCTV and networking equipment.",
   },
   {
     title: "Request a Quote",
     description:
-      "Send us the products and quantities you need and get a clear price.",
+      "Tell us the equipment and quantities, or the size of your team for software, and get a clear price.",
   },
   {
     title: "Order & Pay",
